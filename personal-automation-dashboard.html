@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Automation Dashboard</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet" />
+  <style>
+    :root,[data-theme="light"]{--text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);--text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);--text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--color-bg:#f7f6f2;--color-surface:#f9f8f5;--color-surface-2:#fbfbf9;--color-surface-offset:#f3f0ec;--color-border:#d4d1ca;--color-text:#28251d;--color-text-muted:#6f6c66;--color-text-faint:#a5a39d;--color-primary:#01696f;--color-primary-hover:#0c4e54;--color-primary-highlight:#cedcd8;--color-success:#437a22;--color-orange:#da7101;--radius-md:.75rem;--radius-lg:1rem;--radius-xl:1.25rem;--radius-full:9999px;--shadow-sm:0 1px 2px oklch(0.2 0.01 80 / 0.06);--shadow-md:0 8px 24px oklch(0.2 0.01 80 / 0.10);--shadow-lg:0 20px 60px oklch(0.2 0.01 80 / 0.14);--font-body:'Satoshi',Inter,sans-serif}
+    [data-theme="dark"]{--color-bg:#171614;--color-surface:#1c1b19;--color-surface-2:#201f1d;--color-surface-offset:#22211f;--color-border:#393836;--color-text:#e1dfda;--color-text-muted:#a5a29b;--color-text-faint:#6d6a64;--color-primary:#4f98a3;--color-primary-hover:#227f8b;--color-primary-highlight:#273638;--color-success:#7caf53;--color-orange:#fdab43;--shadow-sm:0 1px 2px rgba(0,0,0,.2);--shadow-md:0 8px 24px rgba(0,0,0,.35);--shadow-lg:0 24px 64px rgba(0,0,0,.45)}
+    *,*::before,*::after{box-sizing:border-box}body{margin:0;font-family:var(--font-body);font-size:var(--text-base);line-height:1.55;color:var(--color-text);background:var(--color-bg)}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0}a{text-decoration:none;color:inherit}input,select,textarea{background:transparent;border:1px solid color-mix(in oklab,var(--color-text) 12%, transparent);border-radius:var(--radius-md);padding:.85rem 1rem;outline:0;width:100%}input:focus,select:focus,textarea:focus{border-color:var(--color-primary);box-shadow:0 0 0 3px color-mix(in oklab,var(--color-primary) 22%, transparent)}
+    .app{display:grid;grid-template-columns:280px 1fr;min-height:100dvh}.sidebar{padding:var(--space-6);border-right:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);background:color-mix(in oklab,var(--color-surface) 92%, transparent)}.brand{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-8)}.mark{width:42px;height:42px;padding:8px;border-radius:12px;background:linear-gradient(180deg,color-mix(in oklab,var(--color-primary) 16%, var(--color-surface-2)),transparent);border:1px solid color-mix(in oklab,var(--color-primary) 22%, var(--color-border))}.nav{display:grid;gap:var(--space-2)}.nav button,.quick button,.btn{min-height:44px;padding:.85rem 1rem;border-radius:var(--radius-md);display:inline-flex;align-items:center;justify-content:center;gap:.65rem;transition:.18s ease}.nav button{background:transparent;color:var(--color-text-muted);justify-content:space-between}.nav button.active,.nav button:hover{background:var(--color-primary-highlight);color:var(--color-text)}.quick{margin-top:var(--space-8);padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-offset);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent)}.quick p{margin:0 0 var(--space-4);color:var(--color-text-muted);font-size:var(--text-sm)}
+    .main{padding:var(--space-6);display:grid;gap:var(--space-6)}.topbar{display:flex;justify-content:space-between;gap:var(--space-4);align-items:center;flex-wrap:wrap}.topbar-actions{display:flex;gap:var(--space-3);flex-wrap:wrap}.btn{background:var(--color-surface);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent)}.btn.primary{background:var(--color-primary);color:white;box-shadow:var(--shadow-md)}.btn.primary:hover{background:var(--color-primary-hover)}.hero,.layout-2,.workflow-list{display:grid;gap:var(--space-6)}.hero{grid-template-columns:1.2fr .9fr}.panel{background:var(--color-surface);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);border-radius:var(--radius-xl);box-shadow:var(--shadow-md);padding:var(--space-5)}.eyebrow{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.14em;color:var(--color-text-muted)}h1{font-size:var(--text-xl);line-height:1.05;margin:.5rem 0 1rem;max-width:14ch}h2{margin:0 0 var(--space-4);font-size:var(--text-lg)}p{margin:0;color:var(--color-text-muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);margin-top:var(--space-5)}.stat{padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-2);border:1px solid color-mix(in oklab,var(--color-text) 8%, transparent)}.stat strong{display:block;font-size:var(--text-lg)}
+    .canvas{min-height:320px;border-radius:var(--radius-lg);position:relative;overflow:hidden;background:linear-gradient(180deg,color-mix(in oklab,var(--color-surface-2) 92%, transparent),color-mix(in oklab,var(--color-surface-offset) 82%, transparent));border:1px solid color-mix(in oklab,var(--color-text) 8%, transparent)}.canvas::before{content:"";position:absolute;inset:0;background-image:linear-gradient(color-mix(in oklab,var(--color-text) 5%, transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in oklab,var(--color-text) 5%, transparent) 1px,transparent 1px);background-size:32px 32px}.node{position:absolute;width:160px;padding:var(--space-4);border-radius:18px;background:color-mix(in oklab,var(--color-surface) 90%, transparent);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);box-shadow:var(--shadow-sm)}.node small{display:block;color:var(--color-text-faint);font-size:var(--text-xs);margin-bottom:var(--space-1)}.node strong{display:block;font-size:var(--text-sm)}.node p{margin-top:var(--space-2);font-size:var(--text-xs)}.n1{top:24px;left:24px}.n2{top:138px;left:202px}.n3{top:54px;right:32px}.n4{bottom:26px;right:70px}.line{position:absolute;height:2px;background:linear-gradient(90deg,var(--color-primary),transparent)}.l1{top:97px;left:180px;width:95px;transform:rotate(20deg)}.l2{top:168px;left:356px;width:138px;transform:rotate(-26deg)}.l3{top:205px;right:128px;width:85px;transform:rotate(68deg)}
+    .layout-2{grid-template-columns:1fr 1fr}.form-grid{display:grid;gap:var(--space-4)}.form-grid.two{grid-template-columns:1fr 1fr}.workflow-list{grid-template-columns:repeat(3,1fr)}.card{padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-2);border:1px solid color-mix(in oklab,var(--color-text) 8%, transparent)}.card strong{display:block;margin-bottom:var(--space-2)}.card .tag{display:inline-flex;padding:.28rem .6rem;border-radius:var(--radius-full);font-size:var(--text-xs);margin-bottom:var(--space-3);background:color-mix(in oklab,var(--color-primary) 16%, transparent)}.empty{padding:var(--space-8);text-align:center;color:var(--color-text-muted);border:1px dashed color-mix(in oklab,var(--color-text) 18%, transparent);border-radius:var(--radius-lg)}
+    .toast{position:fixed;right:20px;bottom:20px;background:var(--color-surface);color:var(--color-text);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);padding:1rem 1.1rem;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);opacity:0;transform:translateY(12px);pointer-events:none;transition:.22s ease}.toast.show{opacity:1;transform:translateY(0)}
+    @media (max-width:1100px){.app{grid-template-columns:1fr}.hero,.layout-2,.workflow-list{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid color-mix(in oklab,var(--color-text) 10%, transparent)}}
+    @media (max-width:720px){.main,.sidebar{padding:var(--space-4)}.stats,.form-grid.two{grid-template-columns:1fr}.canvas{min-height:440px}.node{width:138px}.n1{top:18px;left:12px}.n2{top:158px;left:22px}.n3{top:64px;right:12px}.n4{bottom:18px;right:18px}.l1{top:108px;left:112px;width:58px;transform:rotate(72deg)}.l2{top:194px;left:145px;width:128px;transform:rotate(-25deg)}.l3{top:256px;right:78px;width:64px;transform:rotate(72deg)}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="mark">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="4" y="6" width="9" height="9" rx="2"></rect>
+            <rect x="19" y="6" width="9" height="9" rx="2"></rect>
+            <rect x="11.5" y="18" width="9" height="9" rx="2"></rect>
+            <path d="M13 10.5h6M16 15v3"></path>
+          </svg>
+        </div>
+        <div>
+          <strong>Personal Automation</strong>
+          <p>Offline dashboard for your own use</p>
+        </div>
+      </div>
+      <div class="nav">
+        <button class="active" data-scroll="overview">Overview <span>Home</span></button>
+        <button data-scroll="builder">Builder <span>Canvas</span></button>
+        <button data-scroll="create">Create <span>Form</span></button>
+        <button data-scroll="saved">Saved <span id="savedCount">0</span></button>
+      </div>
+      <div class="quick">
+        <p>This version removes pricing and subscription sections, and works as a personal local HTML dashboard.</p>
+        <button class="btn primary" id="quickAdd">Add sample workflow</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <div class="eyebrow">Personal use version</div>
+          <h1>No subscription. Just your own automation dashboard.</h1>
+          <p>You can open this file directly in a browser and use the forms, buttons, and workflow list offline.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn" id="themeToggle" aria-label="Switch theme">Theme</button>
+          <button class="btn" id="exportBtn">Export JSON</button>
+          <button class="btn primary" data-scroll="create">New workflow</button>
+        </div>
+      </div>
+
+      <section class="hero" id="overview">
+        <article class="panel">
+          <div class="eyebrow">Workspace summary</div>
+          <h2>Your control panel</h2>
+          <p>This file stores data only while the page stays open, so it is safe for personal demos and offline mock use.</p>
+          <div class="stats">
+            <div class="stat"><strong id="workflowCount">0</strong><span>Workflows</span></div>
+            <div class="stat"><strong id="activeCount">0</strong><span>Active</span></div>
+            <div class="stat"><strong id="draftCount">0</strong><span>Draft</span></div>
+          </div>
+        </article>
+
+        <article class="panel" id="builder">
+          <div class="eyebrow">Visual preview</div>
+          <h2>Workflow canvas</h2>
+          <div class="canvas" role="img" aria-label="Workflow preview with connected nodes">
+            <div class="node n1"><small>Trigger</small><strong>Webhook</strong><p>Start from form, email, or API input.</p></div>
+            <div class="node n2"><small>Logic</small><strong>Transform</strong><p>Route fields and apply conditions.</p></div>
+            <div class="node n3"><small>Action</small><strong>AI or API</strong><p>Summarize text or call a service.</p></div>
+            <div class="node n4"><small>Output</small><strong>Notify</strong><p>Send mail, Slack, or save result.</p></div>
+            <div class="line l1"></div>
+            <div class="line l2"></div>
+            <div class="line l3"></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="layout-2">
+        <article class="panel" id="create">
+          <div class="eyebrow">Create workflow</div>
+          <h2>All fields enabled</h2>
+          <form id="workflowForm" class="form-grid">
+            <div class="form-grid two">
+              <label>
+                <span>Name</span>
+                <input type="text" id="name" placeholder="Lead capture flow" required />
+              </label>
+              <label>
+                <span>Status</span>
+                <select id="status">
+                  <option value="Active">Active</option>
+                  <option value="Draft">Draft</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-grid two">
+              <label>
+                <span>Trigger</span>
+                <input type="text" id="trigger" placeholder="Webhook" required />
+              </label>
+              <label>
+                <span>Action</span>
+                <input type="text" id="action" placeholder="Send to CRM" required />
+              </label>
+            </div>
+            <label>
+              <span>Description</span>
+              <textarea id="description" rows="4" placeholder="Short note about what this automation does"></textarea>
+            </label>
+            <div class="topbar-actions">
+              <button type="submit" class="btn primary">Save workflow</button>
+              <button type="button" class="btn" id="fillDemo">Fill sample</button>
+              <button type="reset" class="btn">Clear</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="eyebrow">How it behaves</div>
+          <h2>Dynamic interactions</h2>
+          <div class="card"><span class="tag">Working</span><strong>Navigation buttons</strong><p>Sidebar items scroll to sections inside the page.</p></div>
+          <div class="card" style="margin-top:1rem"><span class="tag">Working</span><strong>Form input</strong><p>You can type, select, submit, clear, and add workflow cards instantly.</p></div>
+          <div class="card" style="margin-top:1rem"><span class="tag">Working</span><strong>Export</strong><p>The export button downloads your current workflow list as a JSON file.</p></div>
+        </article>
+      </section>
+
+      <section class="panel" id="saved">
+        <div class="eyebrow">Saved items</div>
+        <h2>Your workflows</h2>
+        <div id="workflowContainer" class="workflow-list"></div>
+        <div id="emptyState" class="empty">No workflows yet. Create one from the form above.</div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const root = document.documentElement;
+    const toast = document.getElementById('toast');
+    const workflowContainer = document.getElementById('workflowContainer');
+    const emptyState = document.getElementById('emptyState');
+    const workflowCount = document.getElementById('workflowCount');
+    const activeCount = document.getElementById('activeCount');
+    const draftCount = document.getElementById('draftCount');
+    const savedCount = document.getElementById('savedCount');
+    const form = document.getElementById('workflowForm');
+    const workflows = [];
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    function updateStats() {
+      workflowCount.textContent = workflows.length;
+      activeCount.textContent = workflows.filter(w => w.status === 'Active').length;
+      draftCount.textContent = workflows.filter(w => w.status === 'Draft').length;
+      savedCount.textContent = workflows.length;
+      emptyState.style.display = workflows.length ? 'none' : 'block';
+    }
+
+    function renderWorkflows() {
+      workflowContainer.innerHTML = '';
+      workflows.forEach((w, index) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <span class="tag">${w.status}</span>
+          <strong>${w.name}</strong>
+          <p><b>Trigger:</b> ${w.trigger}</p>
+          <p><b>Action:</b> ${w.action}</p>
+          <p style="margin-top:.6rem">${w.description || 'No description added.'}</p>
+          <div class="topbar-actions" style="margin-top:1rem">
+            <button class="btn" data-duplicate="${index}">Duplicate</button>
+            <button class="btn" data-delete="${index}">Delete</button>
+          </div>
+        `;
+        workflowContainer.appendChild(card);
+      });
+      updateStats();
+    }
+
+    function addWorkflow(data) {
+      workflows.unshift(data);
+      renderWorkflows();
+      showToast('Workflow saved');
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      addWorkflow({
+        name: document.getElementById('name').value.trim(),
+        status: document.getElementById('status').value,
+        trigger: document.getElementById('trigger').value.trim(),
+        action: document.getElementById('action').value.trim(),
+        description: document.getElementById('description').value.trim()
+      });
+      form.reset();
+    });
+
+    document.getElementById('fillDemo').addEventListener('click', () => {
+      document.getElementById('name').value = 'WhatsApp lead router';
+      document.getElementById('status').value = 'Active';
+      document.getElementById('trigger').value = 'New form submission';
+      document.getElementById('action').value = 'Send to CRM and Telegram';
+      document.getElementById('description').value = 'Captures lead details, validates phone number, and forwards the result.';
+    });
+
+    document.getElementById('quickAdd').addEventListener('click', () => {
+      addWorkflow({name:'Email summary bot',status:'Active',trigger:'Inbox watcher',action:'Generate summary',description:'Reads new emails and creates a short summary for review.'});
+    });
+
+    workflowContainer.addEventListener('click', (e) => {
+      const dup = e.target.dataset.duplicate;
+      const del = e.target.dataset.delete;
+      if (dup !== undefined) {
+        const source = workflows[Number(dup)];
+        addWorkflow({...source, name: source.name + ' Copy'});
+      }
+      if (del !== undefined) {
+        workflows.splice(Number(del), 1);
+        renderWorkflows();
+        showToast('Workflow removed');
+      }
+    });
+
+    document.querySelectorAll('[data-scroll]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById(btn.dataset.scroll).scrollIntoView({behavior:'smooth', block:'start'});
+        document.querySelectorAll('.nav button').forEach(n => n.classList.remove('active'));
+        if (btn.closest('.nav')) btn.classList.add('active');
+      });
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(workflows, null, 2)], {type:'application/json'});
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'personal-workflows.json';
+      link.click();
+      URL.revokeObjectURL(link.href);
+      showToast('JSON exported');
+    });
+
+    updateStats();
+  </script>
+</body>
+</html>
