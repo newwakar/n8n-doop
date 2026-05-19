@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automation Cloud</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.25rem;
+      --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem; --space-20: 5rem;
+      --color-bg: #f7f6f2; --color-surface: #f9f8f5; --color-surface-2: #fbfbf9; --color-surface-offset: #f3f0ec;
+      --color-border: #d4d1ca; --color-divider: #dcd9d5; --color-text: #28251d; --color-text-muted: #6f6c66; --color-text-faint: #a5a39d;
+      --color-primary: #01696f; --color-primary-hover: #0c4e54; --color-primary-highlight: #cedcd8; --color-success: #437a22; --color-orange: #da7101;
+      --shadow-sm: 0 1px 2px oklch(0.2 0.01 80 / 0.06); --shadow-md: 0 8px 24px oklch(0.2 0.01 80 / 0.10); --shadow-lg: 0 20px 60px oklch(0.2 0.01 80 / 0.14);
+      --radius-sm: 0.375rem; --radius-md: 0.75rem; --radius-lg: 1rem; --radius-xl: 1.25rem; --radius-full: 9999px;
+      --font-body: 'Satoshi', Inter, sans-serif;
+      --content-wide: 1200px;
+    }
+    [data-theme="dark"] {
+      --color-bg: #171614; --color-surface: #1c1b19; --color-surface-2: #201f1d; --color-surface-offset: #22211f;
+      --color-border: #393836; --color-divider: #2a2927; --color-text: #e1dfda; --color-text-muted: #a5a29b; --color-text-faint: #6d6a64;
+      --color-primary: #4f98a3; --color-primary-hover: #227f8b; --color-primary-highlight: #273638; --color-success: #7caf53; --color-orange: #fdab43;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.2); --shadow-md: 0 8px 24px rgba(0,0,0,0.35); --shadow-lg: 0 24px 64px rgba(0,0,0,0.45);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:none;text-size-adjust:none;scroll-behavior:smooth}
+    body{margin:0;min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:var(--color-bg);line-height:1.55}
+    img,svg{display:block;max-width:100%}
+    button,a,input{font:inherit;color:inherit}
+    a{text-decoration:none}
+    button{border:0;background:none;cursor:pointer}
+    .skip-link{position:absolute;left:var(--space-4);top:-100px;background:var(--color-surface-2);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);z-index:50}
+    .skip-link:focus{top:var(--space-4)}
+    .site-shell{display:grid;grid-template-columns:280px 1fr;min-height:100dvh}
+    .sidebar{position:sticky;top:0;height:100dvh;padding:var(--space-6);border-right:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);background:color-mix(in oklab,var(--color-surface) 92%, transparent);backdrop-filter:blur(18px)}
+    .brand{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-8)}
+    .brand-mark{width:42px;height:42px;padding:8px;border-radius:12px;background:linear-gradient(180deg,color-mix(in oklab,var(--color-primary) 16%, var(--color-surface-2)),transparent);border:1px solid color-mix(in oklab,var(--color-primary) 22%, var(--color-border))}
+    .brand-copy strong{display:block;font-size:var(--text-sm)}
+    .brand-copy span{display:block;font-size:var(--text-xs);color:var(--color-text-muted)}
+    .nav-group{display:grid;gap:var(--space-2);margin-bottom:var(--space-6)}
+    .nav-label{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.12em;color:var(--color-text-faint);margin-bottom:var(--space-2)}
+    .nav-link{display:flex;align-items:center;justify-content:space-between;padding:0.85rem 1rem;border-radius:var(--radius-md);color:var(--color-text-muted);min-height:44px}
+    .nav-link.active,.nav-link:hover{background:var(--color-primary-highlight);color:var(--color-text)}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:0.28rem 0.7rem;border-radius:var(--radius-full);font-size:var(--text-xs);background:color-mix(in oklab,var(--color-primary) 20%, transparent);color:var(--color-text)}
+    .sidebar-card{padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-offset);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);box-shadow:var(--shadow-sm)}
+    .sidebar-card p{margin:0 0 var(--space-4);font-size:var(--text-sm);color:var(--color-text-muted)}
+    .main{min-width:0}
+    .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-4) var(--space-6);border-bottom:1px solid color-mix(in oklab,var(--color-text) 8%, transparent);background:color-mix(in oklab,var(--color-bg) 82%, transparent);backdrop-filter:blur(16px)}
+    .search{display:flex;align-items:center;gap:var(--space-3);width:min(100%,420px);padding:0.85rem 1rem;border-radius:var(--radius-full);background:var(--color-surface);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent)}
+    .search input{width:100%;border:0;outline:0;background:transparent}
+    .top-actions{display:flex;align-items:center;gap:var(--space-3)}
+    .icon-btn,.theme-btn,.ghost-btn,.primary-btn,.secondary-btn{min-height:44px;padding:0.85rem 1rem;border-radius:var(--radius-md);display:inline-flex;align-items:center;justify-content:center;gap:0.6rem;transition:.18s ease}
+    .icon-btn,.theme-btn,.ghost-btn,.secondary-btn{border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);background:var(--color-surface)}
+    .primary-btn{background:var(--color-primary);color:white;box-shadow:var(--shadow-md)}
+    .primary-btn:hover{background:var(--color-primary-hover)}
+    .ghost-btn:hover,.secondary-btn:hover,.theme-btn:hover,.icon-btn:hover{background:var(--color-surface-offset)}
+    .content{padding:var(--space-6);display:grid;gap:var(--space-6)}
+    .hero{display:grid;grid-template-columns:1.2fr .9fr;gap:var(--space-6);align-items:stretch}
+    .hero-panel,.canvas-panel,.panel{background:var(--color-surface);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);border-radius:var(--radius-xl);box-shadow:var(--shadow-md)}
+    .hero-panel{padding:clamp(1.5rem,2vw,2.5rem);display:grid;gap:var(--space-5);position:relative;overflow:hidden}
+    .hero-panel::after{content:"";position:absolute;inset:auto -10% -25% auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,color-mix(in oklab,var(--color-primary) 20%, transparent),transparent 70%)}
+    .eyebrow{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.14em;color:var(--color-text-muted)}
+    h1{font-size:var(--text-xl);line-height:1.05;max-width:12ch;margin:0}
+    .hero-panel p{margin:0;color:var(--color-text-muted);max-width:60ch}
+    .cta-row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+    .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3)}
+    .stat{padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-2);border:1px solid color-mix(in oklab,var(--color-text) 8%, transparent)}
+    .stat strong{display:block;font-size:var(--text-lg);font-variant-numeric:tabular-nums lining-nums}
+    .stat span{font-size:var(--text-xs);color:var(--color-text-muted)}
+    .canvas-panel{padding:var(--space-5);display:grid;gap:var(--space-4)}
+    .canvas-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
+    .mini-pill{font-size:var(--text-xs);padding:0.3rem 0.6rem;border-radius:var(--radius-full);background:var(--color-surface-offset);color:var(--color-text-muted)}
+    .workflow-canvas{min-height:360px;border-radius:var(--radius-lg);background:linear-gradient(180deg,color-mix(in oklab,var(--color-surface-2) 92%, transparent),color-mix(in oklab,var(--color-surface-offset) 82%, transparent));border:1px solid color-mix(in oklab,var(--color-text) 8%, transparent);position:relative;overflow:hidden}
+    .workflow-canvas::before{content:"";position:absolute;inset:0;background-image:linear-gradient(color-mix(in oklab,var(--color-text) 5%, transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in oklab,var(--color-text) 5%, transparent) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.25))}
+    .node{position:absolute;width:170px;padding:var(--space-4);border-radius:18px;background:color-mix(in oklab,var(--color-surface) 90%, transparent);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);box-shadow:var(--shadow-sm)}
+    .node small{display:block;color:var(--color-text-faint);font-size:var(--text-xs);margin-bottom:var(--space-1)}
+    .node strong{display:block;font-size:var(--text-sm)}
+    .node p{margin:var(--space-2) 0 0;color:var(--color-text-muted);font-size:var(--text-xs)}
+    .node.trigger{top:34px;left:24px}.node.logic{top:146px;left:222px}.node.ai{top:48px;right:42px}.node.deploy{bottom:34px;right:74px}
+    .connector{position:absolute;height:2px;background:linear-gradient(90deg,var(--color-primary),color-mix(in oklab,var(--color-primary) 15%, transparent));transform-origin:left center}
+    .c1{top:110px;left:176px;width:110px;transform:rotate(22deg)} .c2{top:178px;left:390px;width:150px;transform:rotate(-28deg)} .c3{top:212px;right:144px;width:88px;transform:rotate(70deg)}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)}
+    .panel{padding:var(--space-5)}
+    .section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-4)}
+    h2{font-size:var(--text-lg);margin:0}
+    .muted{color:var(--color-text-muted)}
+    .feature-list,.pricing-list,.deploy-list{display:grid;gap:var(--space-3)}
+    .feature-item,.price-card,.deploy-item{padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-2);border:1px solid color-mix(in oklab,var(--color-text) 8%, transparent)}
+    .feature-item strong,.deploy-item strong{display:block;margin-bottom:var(--space-2);font-size:var(--text-sm)}
+    .feature-item p,.deploy-item p,.price-card p{margin:0;color:var(--color-text-muted);font-size:var(--text-sm)}
+    .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)}
+    .price-card.featured{background:linear-gradient(180deg,color-mix(in oklab,var(--color-primary) 12%, var(--color-surface-2)),var(--color-surface-2));border-color:color-mix(in oklab,var(--color-primary) 28%, var(--color-border))}
+    .price-card h3{margin:0 0 var(--space-2);font-size:var(--text-base)}
+    .price{font-size:var(--text-xl);line-height:1.1;margin-bottom:var(--space-2);font-variant-numeric:tabular-nums lining-nums}
+    .price span{font-size:var(--text-sm);color:var(--color-text-muted)}
+    .tick{display:flex;align-items:center;gap:0.7rem;font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-3)}
+    .footer{padding:0 var(--space-6) var(--space-6)}
+    .footer-card{padding:var(--space-6);display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);border-radius:var(--radius-xl);background:var(--color-surface);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent)}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4)}
+    .kpi{padding:var(--space-4);background:var(--color-surface);border-radius:var(--radius-lg);border:1px solid color-mix(in oklab,var(--color-text) 8%, transparent)}
+    .kpi span{display:block;font-size:var(--text-xs);color:var(--color-text-muted);margin-bottom:var(--space-2)}
+    .kpi strong{font-size:var(--text-lg);font-variant-numeric:tabular-nums lining-nums}
+    @media (max-width: 1100px){
+      .site-shell{grid-template-columns:1fr}
+      .sidebar{position:relative;height:auto;border-right:0;border-bottom:1px solid color-mix(in oklab,var(--color-text) 10%, transparent)}
+      .hero,.grid-2,.price-grid,.kpis{grid-template-columns:1fr}
+    }
+    @media (max-width: 720px){
+      .topbar{padding:var(--space-4);flex-direction:column;align-items:stretch}
+      .content,.footer{padding:var(--space-4)}
+      .stat-row{grid-template-columns:1fr}
+      .footer-card{flex-direction:column;align-items:flex-start}
+      .sidebar{padding:var(--space-4)}
+      .nav-group{grid-template-columns:1fr 1fr}
+      .workflow-canvas{min-height:470px}
+      .node{width:140px}
+      .node.trigger{top:18px;left:12px}.node.logic{top:160px;left:24px}.node.ai{top:70px;right:12px}.node.deploy{bottom:18px;right:22px}
+      .c1{top:112px;left:118px;width:56px;transform:rotate(72deg)} .c2{top:192px;left:152px;width:132px;transform:rotate(-25deg)} .c3{top:258px;right:90px;width:70px;transform:rotate(72deg)}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Automation Cloud logo">
+            <rect x="4" y="6" width="9" height="9" rx="2"></rect>
+            <rect x="19" y="6" width="9" height="9" rx="2"></rect>
+            <rect x="11.5" y="18" width="9" height="9" rx="2"></rect>
+            <path d="M13 10.5h6M16 15v3"></path>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <strong>Automation Cloud</strong>
+          <span>Host workflows on your own stack</span>
+        </div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">Workspace</div>
+        <a class="nav-link active" href="#overview"><span>Overview</span><span class="badge">Live</span></a>
+        <a class="nav-link" href="#workflows"><span>Workflows</span><span>124</span></a>
+        <a class="nav-link" href="#agents"><span>AI Agents</span><span>8</span></a>
+        <a class="nav-link" href="#deploy"><span>Deployments</span><span>99.98%</span></a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">Stack</div>
+        <a class="nav-link" href="#pricing"><span>Plans</span><span>₹</span></a>
+        <a class="nav-link" href="#security"><span>Security</span><span>RBAC</span></a>
+        <a class="nav-link" href="#docs"><span>Docs</span><span>API</span></a>
+      </div>
+      <div class="sidebar-card">
+        <p>Docker, Postgres, Redis, webhooks, queues, audit logs, and custom domains in one hosted control panel.</p>
+        <a class="primary-btn" href="#pricing">Start hosting</a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <label class="search" aria-label="Search site">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input type="text" value="Search workflows, nodes, deploy logs" aria-label="Search workflows, nodes, deploy logs" />
+        </label>
+        <div class="top-actions">
+          <button class="theme-btn" data-theme-toggle aria-label="Switch theme">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+          <a class="secondary-btn" href="#deploy">Book demo</a>
+          <a class="primary-btn" href="#pricing">Deploy now</a>
+        </div>
+      </header>
+
+      <main id="main" class="content">
+        <section class="hero" id="overview">
+          <article class="hero-panel">
+            <span class="eyebrow">Automation hosting platform</span>
+            <h1>Launch an n8n-style automation service your clients can actually trust.</h1>
+            <p>Use this site as a ready front-end for a hosted workflow product: visual builders, AI nodes, logs, pricing, and deployment messaging already structured for self-hosted or managed plans.</p>
+            <div class="cta-row">
+              <a class="primary-btn" href="#pricing">Use this design</a>
+              <a class="ghost-btn" href="#workflows">Preview builder</a>
+            </div>
+            <div class="stat-row" aria-label="Platform stats">
+              <div class="stat"><strong>500+</strong><span>Connector-ready patterns</span></div>
+              <div class="stat"><strong>99.98%</strong><span>Target uptime for managed cluster</span></div>
+              <div class="stat"><strong>&lt;5 min</strong><span>Typical first deployment path</span></div>
+            </div>
+          </article>
+
+          <section class="canvas-panel" aria-labelledby="canvas-title">
+            <div class="canvas-head">
+              <div>
+                <div class="eyebrow">Workflow canvas</div>
+                <h2 id="canvas-title">Visual builder preview</h2>
+              </div>
+              <span class="mini-pill">Webhook → AI → Deploy</span>
+            </div>
+            <div class="workflow-canvas" role="img" aria-label="Workflow builder preview with four connected automation nodes">
+              <div class="node trigger"><small>Trigger</small><strong>Incoming webhook</strong><p>Validate source and auth header.</p></div>
+              <div class="node logic"><small>Logic</small><strong>Branch & transform</strong><p>Filter payloads, map fields, retry failed items.</p></div>
+              <div class="node ai"><small>AI node</small><strong>LLM classify</strong><p>Route tickets, enrich CRM data, summarize text.</p></div>
+              <div class="node deploy"><small>Action</small><strong>Ship to client stack</strong><p>Queue jobs, alert Slack, write audit log.</p></div>
+              <div class="connector c1"></div>
+              <div class="connector c2"></div>
+              <div class="connector c3"></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="kpis" aria-label="Quick metrics">
+          <div class="kpi"><span>Active tenants</span><strong>148</strong></div>
+          <div class="kpi"><span>Queued jobs</span><strong>18,204</strong></div>
+          <div class="kpi"><span>Failed runs</span><strong>0.6%</strong></div>
+          <div class="kpi"><span>Median execution</span><strong>1.8s</strong></div>
+        </section>
+
+        <section class="grid-2" id="workflows">
+          <article class="panel">
+            <div class="section-title">
+              <div>
+                <div class="eyebrow">Built for hosting</div>
+                <h2>Product blocks</h2>
+              </div>
+              <span class="muted">Frontend ready</span>
+            </div>
+            <div class="feature-list">
+              <div class="feature-item"><strong>Visual workflow editor</strong><p>Node canvas, trigger cards, branching, retries, and execution hints that feel familiar to automation users.</p></div>
+              <div class="feature-item"><strong>Tenant-ready control panel</strong><p>Plans, custom domains, seat limits, and environment selectors for agency or SaaS hosting.</p></div>
+              <div class="feature-item"><strong>AI and code layers</strong><p>Show Python, JavaScript, prompts, and human approval steps without forcing users into no-code only.</p></div>
+              <div class="feature-item"><strong>Observability screens</strong><p>Execution history, audit entries, alerting, and status indicators built into the dashboard language.</p></div>
+            </div>
+          </article>
+
+          <article class="panel" id="deploy">
+            <div class="section-title">
+              <div>
+                <div class="eyebrow">Launch model</div>
+                <h2>Deployment flow</h2>
+              </div>
+              <span class="muted">Simple rollout</span>
+            </div>
+            <div class="deploy-list">
+              <div class="deploy-item"><strong>1. Provision workspace</strong><p>Create a managed tenant or point the product to a customer-owned server.</p></div>
+              <div class="deploy-item"><strong>2. Connect data plane</strong><p>Attach Postgres, Redis, SMTP, object storage, and secrets in one setup step.</p></div>
+              <div class="deploy-item"><strong>3. Publish a client URL</strong><p>Assign branding, SSL, and invite members with role-based access.</p></div>
+              <div class="deploy-item"><strong>4. Monitor every run</strong><p>Surface failed steps, queue lag, and error routing from the same dashboard.</p></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel" id="pricing">
+          <div class="section-title">
+            <div>
+              <div class="eyebrow">Commercial structure</div>
+              <h2>Pricing blocks</h2>
+            </div>
+            <span class="muted">Edit for your market</span>
+          </div>
+          <div class="price-grid">
+            <article class="price-card">
+              <h3>Starter</h3>
+              <div class="price">₹3,999 <span>/ month</span></div>
+              <p>For one internal team hosting automations on a shared cluster.</p>
+              <div class="tick">• 5 users, basic logs, webhook endpoints</div>
+              <div class="tick">• Community connector pack</div>
+              <div class="tick">• Email support</div>
+            </article>
+            <article class="price-card featured">
+              <h3>Growth</h3>
+              <div class="price">₹12,999 <span>/ month</span></div>
+              <p>For agencies or SaaS operators selling automations to multiple clients.</p>
+              <div class="tick">• Multi-tenant workspaces</div>
+              <div class="tick">• RBAC, audit logs, queue scaling</div>
+              <div class="tick">• White-label domain options</div>
+            </article>
+            <article class="price-card">
+              <h3>Enterprise</h3>
+              <div class="price">Custom <span>/ quote</span></div>
+              <p>For regulated teams that need private networking, SSO, and dedicated infrastructure.</p>
+              <div class="tick">• BYOC or dedicated region</div>
+              <div class="tick">• SAML, backup workflows, compliance reviews</div>
+              <div class="tick">• Priority onboarding</div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-card">
+          <div>
+            <div class="eyebrow">Next step</div>
+            <h2>Yes — I can do this.</h2>
+            <p class="muted">I created a production-style static website concept you can host immediately or hand to a developer as the frontend base for your automation platform.</p>
+          </div>
+          <div class="cta-row">
+            <a class="primary-btn" href="#overview">Review homepage</a>
+            <a class="secondary-btn" href="#pricing">See plans</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.querySelector('[data-theme-toggle]');
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      const renderIcon = () => {
+        toggle.innerHTML = theme === 'dark'
+          ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
+          : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+      };
+      renderIcon();
+      toggle.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', theme); renderIcon(); });
+    })();
+  </script>
+</body>
+</html>
